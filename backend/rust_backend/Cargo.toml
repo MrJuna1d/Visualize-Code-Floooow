@@ -1,0 +1,57 @@
+[package]
+name = "code-dataflow-visualizer"
+version = "0.1.0"
+edition = "2021"
+default-run = "code-dataflow-visualizer"
+
+[dependencies]
+# Async runtime
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# WebSocket support
+tokio-tungstenite = "0.21"
+tungstenite = "0.21"
+
+# HTTP client for inspector discovery
+reqwest = { version = "0.11", features = ["json"] }
+futures-util = "0.3"
+
+# HTTP server (for WebSocket upgrade)
+axum = { version = "0.7", features = ["ws"] }
+tower = "0.4"
+tower-http = { version = "0.5", features = ["cors"] }
+
+# Tree-sitter for static analysis
+# Using 0.25 to match language binding versions
+tree-sitter = "0.25"
+tree-sitter-javascript = "0.25"
+tree-sitter-typescript = "0.23"
+
+# Error handling
+anyhow = "1.0"
+thiserror = "1.0"
+
+# Logging
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# File I/O
+walkdir = "2.4"
+
+# QuickJS JavaScript engine (high-level Rust bindings)
+rquickjs = { version = "0.10", features = ["futures", "macro"] }
+
+[build-dependencies]
+cc = "1.0"
+
+[[bin]]
+name = "test_analyzer"
+path = "src/bin/test_analyzer.rs"
+
+[dev-dependencies]
+tokio-test = "0.4"
+
